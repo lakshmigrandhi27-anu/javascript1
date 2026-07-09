@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tasks — To-Do List</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<main class="app">
+  <header class="app__header">
+    <h1>Tasks</h1>
+    <p class="app__subtitle" id="task-summary">Loading…</p>
+  </header>
+
+  <form id="task-form" class="task-form" autocomplete="off">
+    <input
+      type="text"
+      id="task-input"
+      class="task-form__input"
+      placeholder="What needs doing?"
+      maxlength="200"
+      required
+    />
+    <button type="submit" class="task-form__submit">Add</button>
+  </form>
+
+  <div class="filters" role="tablist" aria-label="Filter tasks">
+    <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+    <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">Active</button>
+    <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+  </div>
+
+  <ul id="task-list" class="task-list"></ul>
+
+  <p id="empty-state" class="empty-state" hidden>Nothing here yet. Add your first task above.</p>
+
+  <footer class="app__footer">
+    <span id="items-left">0 items left</span>
+    <button id="clear-completed" class="clear-btn" type="button">Clear completed</button>
+  </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
